@@ -25,6 +25,14 @@ var parseTests = []struct {
 	Output string
 }{
 	{
+		Input:  "offset: -42\n",
+		Output: "offset: -42\n",
+	},
+	{
+		Input:  "- --verbose\n",
+		Output: "- --verbose\n",
+	},
+	{
 		Input:  "key1: val1\n",
 		Output: "key1: val1\n",
 	},
@@ -192,6 +200,11 @@ var getTypeTests = []struct {
 	{
 		Value: "a: b",
 		Type:  typMapping,
+		Split: 1,
+	},
+	{
+		Value: "-",
+		Type:  typSequence,
 		Split: 1,
 	},
 	{

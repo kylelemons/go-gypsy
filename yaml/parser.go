@@ -239,7 +239,7 @@ func getType(line []byte) (typ, split int) {
 		return
 	}
 
-	if line[0] == '-' {
+	if line[0] == '-' && (len(line) == 1 || line[1] == ' ') {
 		typ = typSequence
 		split = 1
 		return
